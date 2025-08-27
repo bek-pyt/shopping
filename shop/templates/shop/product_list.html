@@ -1,0 +1,33 @@
+{% extends 'shop/base.html' %}
+
+{% block title %}Products{% endblock %}
+
+{% block content %}
+<form method="get">
+    <input type="text" name="q" placeholder="Qidirish..." value="{{ search_query }}">
+    <button type="submit">Izlash</button>
+</form>
+
+<ul>
+    {% for product in page_obj %}
+        <li>
+            <strong>{{ product.title }}</strong> - ${{ product.price }} <br>
+            {{ product.description|truncatechars:50 }}
+        </li>
+    {% empty %}
+        <li>Hech qanday mahsulot topilmadi</li>
+    {% endfor %}
+</ul>
+
+<div>
+    {% if page_obj.has_previous %}
+        <a href="?q={{ search_query }}&page={{ page_obj.previous_page_number }}">Oldingi</a>
+    {% endif %}
+
+    <span>Sahifa {{ page_obj.number }} / {{ page_obj.paginator.num_pages }}</span>
+
+    {% if page_obj.has_next %}
+        <a href="?q={{ search_query }}&page={{ page_obj.next_page_number }}">Keyingi</a>
+    {% endif %}
+</div>
+{% endblock %}
